@@ -38,4 +38,4 @@ verification_token = "mrdexterssj;000000000000;vdt:31/12/2030.tGhAhFbKoLuDEayeqA
 
 #------------
 
-Card(data).gen_qr(verification_token)
+print(Card(data)._gen_barcode())

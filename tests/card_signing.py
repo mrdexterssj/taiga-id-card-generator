@@ -36,4 +36,4 @@ data = {
 
 #------------
 
-Card(data).sign_card()
+print(Card(data)._sign_card())
