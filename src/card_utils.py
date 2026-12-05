@@ -9,6 +9,8 @@ from barcode import Code128
 from cryptography.exceptions import InvalidSignature
 import logging
 
+#INFO: this card will be changed to a generic MC Card because I didn't receive permission to use Taiga Assets yet :(
+
 class Card():
     def __init__(self, data: dict):
         self.data = data

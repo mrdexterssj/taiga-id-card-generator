@@ -4,6 +4,9 @@
 #Log files
 log.txt
 
+#Test files
+test.py
+
 # Python cache directory
 __pycache__
 __pycache__/*
