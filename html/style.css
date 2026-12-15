@@ -28,15 +28,17 @@ div#header {
 
 div#header-text {
     flex-grow: 1;
+    align-content: center;
 }
 
-header#title {
+h3#title {
     letter-spacing: 2px;
     font-size: 30px;
     justify-self: center;
     margin-top: -25px;
     color: white;
-    font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+    margin: 0px;
+    text-align: center;
 }
 
 img#logo {
@@ -55,10 +57,14 @@ a#gh-link {
 body{
     margin: 0px;
     margin-top: 0px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
 }
 
 main {
     padding-top: 100px;
+    flex-grow: 1;
 }
 
 /* Main UI Flexbox */
@@ -67,12 +73,6 @@ div#form-and-ui {
     display: flex;
     flex-wrap: wrap;
     width: 100%;
-}
-
-@media (max-width: 600px) {
-  div#form-and-ui {
-    flex-direction: column;
-  }
 }
 
 div#preview-display {
@@ -116,6 +116,24 @@ form select {
     width: 100%
 }
 
+div#footer {
+    background-color: rgb(55, 118, 32);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+div#footer p {
+    color: white;
+    justify-self: center;
+    flex: 1;
+    text-align: center;
+    font-size: 17px;
+    align-self: center;
+}
+
 /* Grid form layout (2 columns) */
 div#l1 {
     grid-column: 1;
@@ -152,4 +170,35 @@ div#l6 {
 }
 div#f6 {
     grid-row: 6;
+}
+
+@media (max-width: 600px) {
+    h3#title {
+        letter-spacing: 2px;
+        font-size: 25px;
+        justify-self: center;
+        margin-top: -25px;
+        color: white;
+        margin: 0px;
+        text-align: center;
+    }
+
+    div#form-and-ui {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    main {
+        padding-top: 55px
+    }
+
+    div#header {
+        height: 65px;
+    }
+
+    div#footer p {
+        font-size: 15px;
+    }
 }
