@@ -13,6 +13,8 @@ import traceback
 from os import getenv
 from ui.card_bin import CARD_BACK_B64, CARD_FRONT_B64
 import logging
+from flask import Flask
+import weakref
 
 #Set up logger
 logging.basicConfig(
@@ -24,7 +26,7 @@ logging.basicConfig(
     )
 
 console = logging.StreamHandler()
-console.setLevel(logging.DEBUG)
+console.setLevel(logging.INFO)
 console.setFormatter(logging.Formatter("[%(asctime)s] [%(levelname)s] %(message)s", datefmt="%Y/%m/%d %H:%M:%S"))
 logging.getLogger().addHandler(console)
 
@@ -80,6 +82,12 @@ if b64_public_key == None or b64_public_key == None:
 PRIVATE_KEY = Ed25519PrivateKey.from_private_bytes(b64decode(b64_private_key))
 PUBLIC_KEY  = Ed25519PublicKey.from_public_bytes(b64decode(b64_public_key))
 
+#Setup flask
+app = Flask(__name__)
+
+#Setup caching
+cache = weakref.WeakValueDictionary() #"hash": Card()
+
 #Decode and load card .svg files
 try:
     CARD_FRONT = b64decode(CARD_FRONT_B64).decode('utf-8')
@@ -89,10 +97,13 @@ except:
     traceback.print_exc()
     raise RuntimeError("Error decoding card .svg files")
 
+#User agent
+HEADERS = {'user-agent': 'my-app/0.0.1'}
+
 #Launch GUI
 if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    window = MainWindow(app)
+    appqt = QApplication(sys.argv)
+    window = MainWindow(appqt)
     window.show()
 
-    sys.exit(app.exec())
+    sys.exit(appqt.exec())

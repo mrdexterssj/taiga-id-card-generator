@@ -16,6 +16,7 @@ class Card():
         self.data = data
 
     def gen_svg_card(self, ofld: Path, front: bool=True, back: bool=True, preview: bool=False):
+        #WARNING: so far, the card saves to disk, but it should not, only return as base64
         if not preview:
             _vt = self._sign_card()
         elif preview:
@@ -41,6 +42,8 @@ class Card():
                 try:
                     logging.info(f"Saving to: {str(ofld)}/card_front.svg")
                     output_file.write(card_front_formatted)
+
+                    return card_back_formatted
                 except Exception as e:
                     traceback.print_exc()
                     logging.error("Error generating the front side of a card", exc_info=True, stack_info=True)
@@ -59,6 +62,8 @@ class Card():
                 try:
                     logging.info(f"Saving to: {str(ofld)}/card_back.svg")
                     output_file.write(card_back_formatted)
+
+                    return card_back_formatted
                 except Exception as e:
                     traceback.print_exc()
                     logging.error("Error generating the back side of a card", exc_info=True, stack_info=True)

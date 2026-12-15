@@ -1,0 +1,155 @@
+.vt323-regular {
+    font-family: "VT323", monospace;
+    font-weight: 100;
+    font-style: normal;
+}
+
+
+.inter-regular {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+div#header {
+    background-color: rgb(55, 118, 32);
+    margin-top: 0px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 60px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+div#header-text {
+    flex-grow: 1;
+}
+
+header#title {
+    letter-spacing: 2px;
+    font-size: 30px;
+    justify-self: center;
+    margin-top: -25px;
+    color: white;
+    font-size: clamp(0.875rem, 1.5vw, 1.25rem);
+}
+
+img#logo {
+    padding: 10px;
+    margin-left: 30px;
+    margin-right: 30px
+}
+
+a#gh-link {
+    margin-left: 30px;
+    margin-right: 30px;
+    align-self: center;
+    color: rgb(178, 214, 92)
+}
+
+body{
+    margin: 0px;
+    margin-top: 0px;
+}
+
+main {
+    padding-top: 100px;
+}
+
+/* Main UI Flexbox */
+
+div#form-and-ui {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+  div#form-and-ui {
+    flex-direction: column;
+  }
+}
+
+div#preview-display {
+    margin: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+/* The form */
+form#form {
+    margin: 30px;
+    justify-self: center;
+    display: grid;
+    column-gap: 20px;
+}
+
+form label {
+    font-family: "VT323", monospace;
+    font-weight: 100;
+    font-style: normal;
+    margin-bottom: 2px;
+    font-size: x-large;
+    display: inline-block;
+}
+
+form input {
+    border: none;
+    border-bottom: 2px solid rgb(55, 118, 32);
+    outline: none;
+    margin-bottom: 15px;
+    font-size: medium;
+    min-width: 10px;
+    width: 100%
+}
+
+form select {
+    border: none;
+    border-bottom: 2px solid rgb(55, 118, 32);
+    outline: none;
+    background-color: rgba(0, 0, 0, 0);
+    width: 100%
+}
+
+/* Grid form layout (2 columns) */
+div#l1 {
+    grid-column: 1;
+}
+div#f1 {
+    grid-row: 2;
+}
+div#l2 {
+    grid-column: 2;
+}
+div#f2 {
+    grid-row: 2;
+}
+div#l3 {
+    grid-column: 1;
+}
+div#f3 {
+    grid-row: 4;
+}
+div#l4 {
+    grid-column: 2;
+}
+div#f4 {
+    grid-row: 4;
+}
+div#l5 {
+    grid-column: 1;
+}
+div#f5 {
+    grid-row: 6;
+}
+div#l6 {
+    grid-column: 2;
+}
+div#f6 {
+    grid-row: 6;
+}
